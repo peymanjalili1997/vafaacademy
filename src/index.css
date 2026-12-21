@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "IRANYekan";
+  src: url("https://cdn.jsdelivr.net/gh/AmirAbbasVafaee/persian-fonts-cdn@main/fonts/iran-yekan/IRANYekanWebLight.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekan";
+  src: url("https://cdn.jsdelivr.net/gh/AmirAbbasVafaee/persian-fonts-cdn@main/fonts/iran-yekan/IRANYekanWebRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekan";
+  src: url("https://cdn.jsdelivr.net/gh/AmirAbbasVafaee/persian-fonts-cdn@main/fonts/iran-yekan/IRANYekanWebMedium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekan";
+  src: url("https://cdn.jsdelivr.net/gh/AmirAbbasVafaee/persian-fonts-cdn@main/fonts/iran-yekan/IRANYekanWebBold.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekan";
+  src: url("https://cdn.jsdelivr.net/gh/AmirAbbasVafaee/persian-fonts-cdn@main/fonts/iran-yekan/IRANYekanWebExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekan";
+  src: url("https://cdn.jsdelivr.net/gh/AmirAbbasVafaee/persian-fonts-cdn@main/fonts/iran-yekan/IRANYekanWebBlack.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "IRANYekan", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IRANYekan", "Lalezar", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-editorial: "Cormorant Garamond", Georgia, serif;
+  --color-wafa-50: #FAF8F5;
+  --color-wafa-100: #F2EEE8;
+  --color-wafa-200: #E5DDD3;
+  --color-wafa-300: #C8B5A8;
+  --color-wafa-400: #9C7D70;
+  --color-wafa-500: #7E5F54;
+  --color-wafa-600: #664B41;
+  --color-wafa-700: #4F3931;
+  --color-stone-50: #FAF8F5;
+  --color-stone-100: #EAE6DF;
+  --color-stone-200: #DDD5CA;
+}
+
+@layer base {
+  html {
+    font-family: "IRANYekan", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #231F1E;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: "IRANYekan", "Lalezar", "Vazirmatn", sans-serif;
+  font-weight: 900;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft natural window light shadow motif inspired by Wafa Academy brand artwork */
+.wafa-window-light {
+  background-image:
+    radial-gradient(ellipse at 18% 22%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(125deg, rgba(126, 95, 84, 0.06) 0%, rgba(126, 95, 84, 0) 42%, rgba(126, 95, 84, 0.07) 75%, rgba(255, 255, 255, 0.35) 100%);
+}
+
+/* Smooth compositor-only animations for mobile drawer, bottom sheet, and staggered nav */
+@keyframes slideInRtl {
+  from {
+    transform: translateX(100%);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes menuItemStagger {
+  from {
+    transform: translateX(18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pageTransitionEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.994);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heroTextNext {
+  0% {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroTextPrev {
+  0% {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroVisualFade {
+  0% {
+    opacity: 0.15;
+    transform: scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-drawer-rtl {
+  animation: slideInRtl 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sheet-up {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-menu-item {
+  opacity: 0;
+  animation: menuItemStagger 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-page-enter {
+  animation: pageTransitionEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-text-next {
+  animation: heroTextNext 1200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+.animate-hero-text-prev {
+  animation: heroTextPrev 1200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+.animate-hero-visual {
+  animation: heroVisualFade 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drawer-rtl,
+  .animate-sheet-up,
+  .animate-menu-item,
+  .animate-page-enter,
+  .animate-hero-text-next,
+  .animate-hero-text-prev,
+  .animate-hero-visual {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Hide scrollbars on horizontal mobile chip strips while keeping touch scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
